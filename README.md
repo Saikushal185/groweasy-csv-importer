@@ -8,6 +8,9 @@ layouts and column names onto one canonical structure. That mapping is done by G
 
 > **Position applied for:** Software Developer — **Intern** and **Full-Time**.
 
+**🔗 Live app:** https://groweasy-csv-importer-7e4wtn20y-sai-kushals-projects-31f392a6.vercel.app
+· **API:** https://groweasy-csv-importer-backend-production.up.railway.app
+
 ---
 
 ## ✨ Features
@@ -166,8 +169,12 @@ cd frontend && npm test     # client CSV parsing
 
 | Service  | URL |
 |----------|-----|
-| Frontend | _add after deploy_ |
-| Backend  | _add after deploy_ |
+| **Frontend (live app)** | https://groweasy-csv-importer-7e4wtn20y-sai-kushals-projects-31f392a6.vercel.app |
+| **Backend (API)** | https://groweasy-csv-importer-backend-production.up.railway.app |
+
+> CORS is intentionally open on the backend (a public, stateless demo API with no
+> cookies/credentials). To lock it to a single origin, set `FRONTEND_ORIGIN` on the
+> backend to the frontend URL.
 
 ---
 

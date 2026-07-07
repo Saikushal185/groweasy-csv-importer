@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { UploadCloudIcon, AlertIcon } from "./icons";
 
 interface DropZoneProps {
   onFile: (file: File) => void;
@@ -19,14 +20,13 @@ export function DropZone({ onFile, disabled }: DropZoneProps) {
       const file = files?.[0];
       if (!file) return;
       const isCsv =
-        file.type === "text/csv" ||
-        file.name.toLowerCase().endsWith(".csv");
+        file.type === "text/csv" || file.name.toLowerCase().endsWith(".csv");
       if (!isCsv) {
-        setError("Please upload a .csv file.");
+        setError("That doesn't look like a .csv file. Please choose a CSV.");
         return;
       }
       if (file.size > 5 * 1024 * 1024) {
-        setError("File is larger than 5 MB.");
+        setError("File is larger than 5 MB. Please upload a smaller CSV.");
         return;
       }
       onFile(file);
@@ -42,8 +42,10 @@ export function DropZone({ onFile, disabled }: DropZoneProps) {
         aria-disabled={disabled}
         onClick={() => !disabled && inputRef.current?.click()}
         onKeyDown={(e) => {
-          if ((e.key === "Enter" || e.key === " ") && !disabled)
+          if ((e.key === "Enter" || e.key === " ") && !disabled) {
+            e.preventDefault();
             inputRef.current?.click();
+          }
         }}
         onDragOver={(e) => {
           e.preventDefault();
@@ -56,36 +58,35 @@ export function DropZone({ onFile, disabled }: DropZoneProps) {
           if (!disabled) handleFiles(e.dataTransfer.files);
         }}
         className={[
-          "flex flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed px-6 py-14 text-center transition",
+          "group relative flex flex-col items-center justify-center gap-4 overflow-hidden rounded-2xl border-2 border-dashed px-6 py-12 text-center outline-none transition-all duration-200 sm:py-16",
           disabled ? "cursor-not-allowed opacity-60" : "cursor-pointer",
           dragging
-            ? "border-brand bg-brand/5"
-            : "border-slate-300 hover:border-brand hover:bg-brand/5 dark:border-slate-700",
+            ? "scale-[1.01] border-brand bg-brand/10"
+            : "border-slate-300 hover:border-brand hover:bg-brand/[0.04] focus-visible:border-brand focus-visible:ring-4 focus-visible:ring-brand/20 dark:border-slate-700 dark:hover:bg-brand/[0.06]",
         ].join(" ")}
       >
-        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-brand/10 text-brand">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth={1.8}
-            stroke="currentColor"
-            className="h-6 w-6"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 16.5V9.75m0 0l3 3m-3-3l-3 3M6.75 19.5a4.5 4.5 0 01-1.41-8.775 5.25 5.25 0 0110.233-2.33 3 3 0 013.758 3.848A3.752 3.752 0 0118 19.5H6.75z"
-            />
-          </svg>
+        <div
+          className={[
+            "flex h-14 w-14 items-center justify-center rounded-2xl bg-brand/10 text-brand transition-transform duration-200",
+            dragging ? "scale-110" : "group-hover:scale-105",
+          ].join(" ")}
+        >
+          <UploadCloudIcon className="h-7 w-7" />
         </div>
-        <div>
-          <p className="text-base font-semibold">Drop your CSV file here</p>
+        <div className="space-y-1">
+          <p className="text-base font-semibold sm:text-lg">
+            {dragging ? "Drop it right here" : "Drop your CSV file here"}
+          </p>
           <p className="text-sm text-slate-500 dark:text-slate-400">
-            or click to browse files
+            or{" "}
+            <span className="font-medium text-brand underline-offset-2 group-hover:underline">
+              click to browse
+            </span>
           </p>
         </div>
-        <p className="text-xs text-slate-400">Supported file: .csv (max 5 MB)</p>
+        <span className="rounded-full bg-slate-100 px-3 py-1 text-xs text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+          Any CSV layout · .csv · max 5 MB
+        </span>
         <input
           ref={inputRef}
           type="file"
@@ -96,7 +97,10 @@ export function DropZone({ onFile, disabled }: DropZoneProps) {
         />
       </div>
       {error && (
-        <p className="mt-2 text-sm text-red-600 dark:text-red-400">{error}</p>
+        <p className="mt-3 flex items-center gap-1.5 text-sm text-red-600 dark:text-red-400">
+          <AlertIcon className="h-4 w-4 shrink-0" />
+          {error}
+        </p>
       )}
     </div>
   );

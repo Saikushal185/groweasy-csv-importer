@@ -12,15 +12,73 @@ body {
   margin: 0;
 }
 
+body {
+  font-feature-settings: "cv11", "ss01";
+  text-rendering: optimizeLegibility;
+}
+
+/* App background: soft, theme-aware gradient wash. */
+.app-bg {
+  background:
+    radial-gradient(60rem 60rem at 110% -10%, rgba(249, 115, 22, 0.10), transparent 60%),
+    radial-gradient(50rem 50rem at -10% 0%, rgba(56, 189, 248, 0.08), transparent 55%);
+}
+.dark .app-bg {
+  background:
+    radial-gradient(60rem 60rem at 110% -10%, rgba(249, 115, 22, 0.14), transparent 60%),
+    radial-gradient(50rem 50rem at -10% 0%, rgba(56, 189, 248, 0.10), transparent 55%);
+}
+
 /* Thin, theme-aware scrollbars for the scrollable tables. */
 .nice-scroll::-webkit-scrollbar {
   height: 10px;
   width: 10px;
 }
 .nice-scroll::-webkit-scrollbar-thumb {
-  background: rgba(120, 120, 120, 0.4);
+  background: rgba(120, 120, 120, 0.35);
   border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+.nice-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 120, 0.55);
+  background-clip: padding-box;
 }
 .nice-scroll::-webkit-scrollbar-track {
   background: transparent;
+}
+
+/* Entrance animation for step panels. */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Indeterminate shimmer used on the progress bar. */
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+.animate-shimmer {
+  animation: shimmer 1.4s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in-up,
+  .animate-shimmer {
+    animation: none;
+  }
 }
